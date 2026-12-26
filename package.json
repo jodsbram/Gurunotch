@@ -1,0 +1,60 @@
+{
+  "name": "guru-notch",
+  "version": "2.0.0",
+  "description": "Guru Notch - Dynamic Island Desktop untuk Guru (Jam, Sholat Offline, Jadwal Mengajar & To-Do Berkedip)",
+  "main": "main.js",
+  "author": "Guru Notch",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis",
+    "build:portable": "electron-builder --win portable",
+    "build:all": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "id.gurunotch.desktop",
+    "productName": "Guru Notch",
+    "copyright": "Copyright © 2026 Guru Notch",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "GuruNotch-Setup.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Guru Notch"
+    },
+    "portable": {
+      "artifactName": "GuruNotch-Portable.exe"
+    }
+  }
+}
